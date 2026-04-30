@@ -1,17 +1,35 @@
-# Name Extractor Microservice
+# nombres-datosmx
 
-Servicio FastAPI que recibe un nombre completo y lo separa en:
+Servicio FastAPI para separar nombres completos mexicanos y latinoamericanos en:
 
-- `nombre`
-- `primer_apellido`
-- `segundo_apellido`
+- nombre(s) de pila
+- primer apellido
+- segundo apellido
 
-Usa el SDK `openai` apuntando a NVIDIA NIM.
+Construido con patrones del catálogo de nombres de DataMX/datos.gob.mx. Maneja
+nombres compuestos devocionales como `María de la Luz`, `José de Jesús` y
+`Juan de Dios`; apellidos con partículas como `de la Rosa`, `del Toro` y
+`de los Santos`; y combinaciones complejas frecuentes en México.
 
-Antes de llamar a NVIDIA, el servicio intenta resolver el nombre con los CSV en
-`resources/`. Si encuentra una separacion con confianza suficiente, responde
-localmente con `source: "catalog"`. Si el caso es ambiguo, usa NVIDIA como
-fallback.
+Usa catálogos CSV locales de nombres y apellidos para resolver casos claros con
+baja latencia. Cuando la separación es ambigua, usa el SDK `openai` apuntando a
+NVIDIA NIM como fallback.
+
+Los CSV viven en `resources/` y se cargan en memoria al arrancar el servicio; no
+requieren conversión a binario para este tamaño de datos.
+
+## Fuentes de datos
+
+Los catálogos incluidos en `resources/` provienen de DataMX:
+
+- [Nombres más comunes en México](https://datamx.io/dataset/nombres-mas-comunes-en-mexico)
+- [Muestra de Nombres y Apellidos Comunes en México](https://datamx.io/dataset/muestra-de-nombres-y-apellidos-comunes-en-mexico)
+
+Ambos datasets se publican en DataMX con licencia
+[Creative Commons CCZero](https://www.opendefinition.org/licenses/cc-zero). La
+fuente original indicada por DataMX es el Registro de Personal Federalizado de la
+SEP. Los datos son muestras y pueden contener ruido, por lo que la separación se
+expone con un valor de `confidence`.
 
 ## Instalacion
 
@@ -22,7 +40,8 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edita `.env` y coloca tu `NVIDIA_API_KEY`.
+Edita `.env` y coloca tu `NVIDIA_API_KEY`. El archivo `.env` está ignorado por
+git; para repositorios públicos solo debe subirse `.env.example`.
 
 Variables utiles:
 
