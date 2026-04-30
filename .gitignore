@@ -1,0 +1,57 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test, lint, type-check and coverage caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime files
+*.log
+*.pid
+
+# Generated catalog/index artifacts
+resources/*.bin
+resources/*.db
+resources/*.sqlite
+resources/*.sqlite3
+resources/*.pkl
+resources/*.pickle
+resources/*.parquet
+resources/*.cache
+resources/*.idx
+!resources/*.csv
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local Codex workspace marker
+.codex
